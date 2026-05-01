@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  telegram-bot-enhanced:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexusdash-bot-enhanced
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - NEXUSDASH_WEBHOOK_URL=http://host.docker.internal:8080/api/webhook
+    volumes:
+      - ./logs:/app/logs
+      - ./generated:/app/generated
+      - ./.env:/app/.env:ro
+    networks:
+      - nexusdash-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  nexusdash-network:
+    name: nexusdash-network
+    driver: bridge

@@ -1,0 +1,34 @@
+# Игнорировать токены и секреты
+.env
+.env.local
+.env.production
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+
+# Зависимости
+node_modules/
+
+# Данные
+*.json
+!package.json
+!package-lock.json
+data/
+
+# Сгенерированные файлы
+generated/
+dist/
+build/
+
+# Docker
+.docker/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
