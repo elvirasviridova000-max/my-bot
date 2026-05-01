@@ -25,8 +25,14 @@ const { exec } = require('child_process');
 const util = require('util');
 const execPromise = util.promisify(exec);
 
-// Windsurf Bridge для двусторонней связи
-const WindsurfBridge = require('./windsurf-bridge');
+// Windsurf Bridge для двусторонней связи (опционально)
+let WindsurfBridge;
+try {
+  WindsurfBridge = require('./windsurf-bridge');
+} catch (e) {
+  console.log('⚠️ Windsurf Bridge не найден, продолжаем без него');
+  WindsurfBridge = null;
+}
 
 // ===== CONFIGURATION =====
 const TOKEN = process.env.TELEGRAM_TOKEN;
